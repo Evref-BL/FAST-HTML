@@ -44,7 +44,6 @@ FASTHTMLStartTag >> childrenNodes [
 
 	<ignoreForCoverage>
 	<generated>
-	<derived>
 	^ childrenNodes
 ]
 

@@ -44,7 +44,6 @@ FASTHTMLSelfClosingTag >> childrenNodes [
 
 	<ignoreForCoverage>
 	<generated>
-	<derived>
 	^ childrenNodes
 ]
 

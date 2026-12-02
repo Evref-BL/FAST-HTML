@@ -151,7 +151,6 @@ FASTHTMLEntity >> endTagOwner [
 	<ignoreForCoverage>
 	<generated>
 	<container>
-	<derived>
 	^ endTagOwner
 ]
 
@@ -170,7 +169,6 @@ FASTHTMLEntity >> erroneousEndTagOwner [
 	<ignoreForCoverage>
 	<generated>
 	<container>
-	<derived>
 	^ erroneousEndTagOwner
 ]
 
@@ -188,7 +186,6 @@ FASTHTMLEntity >> genericChildren [
 
 	<ignoreForCoverage>
 	<generated>
-	<derived>
 	^ genericChildren
 ]
 
@@ -240,7 +237,6 @@ FASTHTMLEntity >> quotedAttributeValueOwner [
 	<ignoreForCoverage>
 	<generated>
 	<container>
-	<derived>
 	^ quotedAttributeValueOwner
 ]
 

@@ -44,7 +44,6 @@ FASTHTMLElement >> childrenNodes [
 
 	<ignoreForCoverage>
 	<generated>
-	<derived>
 	^ childrenNodes
 ]
 
