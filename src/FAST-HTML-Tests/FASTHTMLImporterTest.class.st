@@ -882,6 +882,74 @@ FASTHTMLImporterTest >> testGeneratedDTAndDLElementsWithoutCloseTags [
 ]
 
 { #category : 'tests' }
+FASTHTMLImporterTest >> testGeneratedExGenByAIUnmatchedEndTag [
+	<generated>
+	"Generated as regression test by TSFASTImporterTestGenerator>>#generateTestNamed:fromCode:protocol:
+	Regenerate executing: 	self regenerateTest: #testGeneratedExGenByAIUnmatchedEndTag 	"
+
+	self parse: '<div>text</span></div>
+'.
+
+	self assert: (fast allWithType: FASTHTMLDocument) size equals: 1.
+	self assert: (fast allWithType: FASTHTMLElement) size equals: 1.
+	self assert: (fast allWithType: FASTHTMLEndTag) size equals: 1.
+	self assert: (fast allWithType: FASTHTMLErroneousEndTag) size equals: 1.
+	self assert: (fast allWithType: FASTHTMLErroneousEndTagName) size equals: 1.
+	self assert: (fast allWithType: FASTHTMLStartTag) size equals: 1.
+	self assert: (fast allWithType: FASTHTMLTagName) size equals: 2.
+	self assert: (fast allWithType: FASTHTMLText) size equals: 1.
+
+	stack push: fast rootEntities anyOne containedEntities first.
+	self assert: self topEntity sourceCode equals: '<div>text</span></div>'.
+	self assert: (self topEntity isOfType: FASTHTMLElement).
+	
+	"Testing value of multivalued relation childrenNodes"
+	self assert: self topEntity childrenNodes size equals: 4.
+	
+		stack push: (stack top childrenNodes at: 1).
+		self assert: self topEntity sourceCode equals: '<div>'.
+		self assert: (self topEntity isOfType: FASTHTMLStartTag).
+		
+		"Testing value of multivalued relation childrenNodes"
+		self assert: self topEntity childrenNodes size equals: 1.
+		
+			stack push: (stack top childrenNodes at: 1).
+			self assert: self topEntity sourceCode equals: 'div'.
+			self assert: (self topEntity isOfType: FASTHTMLTagName).
+			stack pop.
+		stack pop.
+	
+		stack push: (stack top childrenNodes at: 2).
+		self assert: self topEntity sourceCode equals: 'text'.
+		self assert: (self topEntity isOfType: FASTHTMLText).
+		stack pop.
+	
+		stack push: (stack top childrenNodes at: 3).
+		self assert: self topEntity sourceCode equals: '</span>'.
+		self assert: (self topEntity isOfType: FASTHTMLErroneousEndTag).
+		
+		"Testing value of monovalue relation childrenNode"
+		self assert: self topEntity childrenNode isNotNil.
+
+			stack push: self topEntity childrenNode.
+			self assert: self topEntity sourceCode equals: 'span'.
+			self assert: (self topEntity isOfType: FASTHTMLErroneousEndTagName).
+			stack pop.
+		stack pop.
+	
+		stack push: (stack top childrenNodes at: 4).
+		self assert: self topEntity sourceCode equals: '</div>'.
+		self assert: (self topEntity isOfType: FASTHTMLEndTag).
+		
+		"Testing value of monovalue relation childrenNode"
+		self assert: self topEntity childrenNode isNotNil.
+
+			stack push: self topEntity childrenNode.
+			self assert: self topEntity sourceCode equals: 'div'.
+			self assert: (self topEntity isOfType: FASTHTMLTagName)
+]
+
+{ #category : 'tests' }
 FASTHTMLImporterTest >> testGeneratedLIElementsWithoutCloseTags [
 	<generated>
 	"Generated as regression test by TSFASTImporterTestGenerator>>#generateTestNamed:fromCode:protocol:
